@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import API_URL from "./api";
 import "./Dashboard.css";
 
 function MyProjects() {
@@ -24,7 +25,7 @@ function MyProjects() {
         }
 
         const response = await fetch(
-          "http://localhost:5000/api/projects",
+          `${API_URL}/api/projects`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -62,7 +63,7 @@ function MyProjects() {
       const token = localStorage.getItem("token");
 
       const response = await fetch(
-        `http://localhost:5000/api/projects/${projectId}`,
+        `${API_URL}/api/projects/${projectId}`,
         {
           method: "DELETE",
           headers: {
@@ -241,7 +242,7 @@ function MyProjects() {
                   key={project._id}
                 >
                   <img
-                    src={`http://localhost:5000${project.image}`}
+                    src={`${API_URL}${project.image}`}
                     alt={project.title}
                   />
 
@@ -253,17 +254,18 @@ function MyProjects() {
                     </span>
 
                     <h3>{project.title}</h3>
+
                     <Link
-                     to={`/wall-selection?projectId=${project._id}`}
-                     className="upload-outline-button"
-                     style={{
-                     display: "inline-block",
-                       textDecoration: "none",
-                     marginTop: "10px",
-                     }}
-                      >
-  Edit Room →
-</Link>
+                      to={`/wall-selection?projectId=${project._id}`}
+                      className="upload-outline-button"
+                      style={{
+                        display: "inline-block",
+                        textDecoration: "none",
+                        marginTop: "10px",
+                      }}
+                    >
+                      Edit Room →
+                    </Link>
 
                     <p>
                       Status: {project.status}

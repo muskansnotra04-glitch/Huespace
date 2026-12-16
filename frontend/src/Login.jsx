@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import API_URL from "./api";
 import "./Auth.css";
 
 function Login() {
@@ -25,13 +26,12 @@ function Login() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
     setError("");
     setLoading(true);
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/auth/login",
+        `${API_URL}/api/auth/login`,
         {
           method: "POST",
           headers: {
@@ -47,11 +47,9 @@ function Login() {
         throw new Error(data.message || "Login failed");
       }
 
-      // Save token and user details
       localStorage.setItem("token", data.token);
       localStorage.setItem("user", JSON.stringify(data.user));
 
-      // Redirect to dashboard
       navigate("/dashboard");
     } catch (error) {
       setError(error.message || "Unable to connect to server");
@@ -111,9 +109,7 @@ function Login() {
               </button>
             </div>
 
-            {error && (
-              <p style={{ color: "red" }}>{error}</p>
-            )}
+            {error && <p style={{ color: "red" }}>{error}</p>}
 
             <button
               type="submit"

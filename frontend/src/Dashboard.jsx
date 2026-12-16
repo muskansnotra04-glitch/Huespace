@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
+import API_URL from "./api";
 import "./Dashboard.css";
 
 function Dashboard() {
@@ -14,7 +15,6 @@ function Dashboard() {
   const [uploadMessage, setUploadMessage] = useState("");
   const [uploadError, setUploadError] = useState("");
 
-  // Scroll to the selected dashboard section
   useEffect(() => {
     if (location.pathname === "/dashboard" && location.hash) {
       const sectionId = location.hash.substring(1);
@@ -84,7 +84,7 @@ function Dashboard() {
       formData.append("title", "My Room Design");
 
       const response = await fetch(
-        "http://localhost:5000/api/projects/upload",
+        `${API_URL}/api/projects/upload`,
         {
           method: "POST",
           headers: {

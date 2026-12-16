@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
+import API_URL from "./api";
 
 function AdminDashboard() {
   const [stats, setStats] = useState(null);
@@ -52,10 +53,10 @@ function AdminDashboard() {
         colorsResponse,
         projectsResponse,
       ] = await Promise.all([
-        fetch("http://localhost:5000/api/admin/stats", { headers }),
-        fetch("http://localhost:5000/api/admin/users", { headers }),
-        fetch("http://localhost:5000/api/colors", { headers }),
-        fetch("http://localhost:5000/api/admin/projects", { headers }),
+        fetch(`${API_URL}/api/admin/stats`, { headers }),
+        fetch(`${API_URL}/api/admin/users`, { headers }),
+        fetch(`${API_URL}/api/colors`, { headers }),
+        fetch(`${API_URL}/api/admin/projects`, { headers }),
       ]);
 
       const statsData = await statsResponse.json();
@@ -81,7 +82,9 @@ function AdminDashboard() {
 
       setStats(statsData);
       setUsers(usersData.users || []);
-      setColors(Array.isArray(colorsData) ? colorsData : colorsData.colors || []);
+      setColors(
+        Array.isArray(colorsData) ? colorsData : colorsData.colors || []
+      );
       setProjects(projectsData.projects || []);
     } catch (err) {
       setError(err.message);
@@ -128,7 +131,7 @@ function AdminDashboard() {
     try {
       setSavingColor(true);
 
-      const response = await fetch("http://localhost:5000/api/colors", {
+      const response = await fetch(`${API_URL}/api/colors`, {
         method: "POST",
         headers: {
           ...getHeaders(),
@@ -173,13 +176,10 @@ function AdminDashboard() {
     try {
       setDeletingColor(id);
 
-      const response = await fetch(
-        `http://localhost:5000/api/colors/${id}`,
-        {
-          method: "DELETE",
-          headers: getHeaders(),
-        }
-      );
+      const response = await fetch(`${API_URL}/api/colors/${id}`, {
+        method: "DELETE",
+        headers: getHeaders(),
+      });
 
       const data = await response.json();
 
@@ -212,7 +212,7 @@ function AdminDashboard() {
       setDeletingProject(id);
 
       const response = await fetch(
-        `http://localhost:5000/api/admin/projects/${id}`,
+        `${API_URL}/api/admin/projects/${id}`,
         {
           method: "DELETE",
           headers: getHeaders(),
@@ -586,7 +586,7 @@ function AdminDashboard() {
                         src={
                           project.image.startsWith("http")
                             ? project.image
-                            : `http://localhost:5000/${project.image.replace(/^\/+/, "")}`
+                            : `${API_URL}/${project.image.replace(/^\/+/, "")}`
                         }
                         alt={project.title || "Room project"}
                         style={{
@@ -669,11 +669,13 @@ function AdminDashboard() {
                           border: "none",
                           borderRadius: "8px",
                           padding: "11px",
-                          cursor: deletingProject === project._id
-                            ? "not-allowed"
-                            : "pointer",
+                          cursor:
+                            deletingProject === project._id
+                              ? "not-allowed"
+                              : "pointer",
                           fontWeight: "bold",
-                          opacity: deletingProject === project._id ? 0.6 : 1,
+                          opacity:
+                            deletingProject === project._id ? 0.6 : 1,
                         }}
                       >
                         {deletingProject === project._id
@@ -724,7 +726,14 @@ function AdminDashboard() {
                 }}
               >
                 <div>
-                  <label style={{ display: "block", marginBottom: "8px", color: "#555", fontWeight: "bold" }}>
+                  <label
+                    style={{
+                      display: "block",
+                      marginBottom: "8px",
+                      color: "#555",
+                      fontWeight: "bold",
+                    }}
+                  >
                     Colour Name
                   </label>
 
@@ -740,7 +749,14 @@ function AdminDashboard() {
                 </div>
 
                 <div>
-                  <label style={{ display: "block", marginBottom: "8px", color: "#555", fontWeight: "bold" }}>
+                  <label
+                    style={{
+                      display: "block",
+                      marginBottom: "8px",
+                      color: "#555",
+                      fontWeight: "bold",
+                    }}
+                  >
                     HEX Code
                   </label>
 
@@ -757,7 +773,14 @@ function AdminDashboard() {
                 </div>
 
                 <div>
-                  <label style={{ display: "block", marginBottom: "8px", color: "#555", fontWeight: "bold" }}>
+                  <label
+                    style={{
+                      display: "block",
+                      marginBottom: "8px",
+                      color: "#555",
+                      fontWeight: "bold",
+                    }}
+                  >
                     Category
                   </label>
 
@@ -778,7 +801,14 @@ function AdminDashboard() {
                 </div>
 
                 <div>
-                  <label style={{ display: "block", marginBottom: "8px", color: "#555", fontWeight: "bold" }}>
+                  <label
+                    style={{
+                      display: "block",
+                      marginBottom: "8px",
+                      color: "#555",
+                      fontWeight: "bold",
+                    }}
+                  >
                     Description
                   </label>
 

@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import API_URL from "./api";
 
 function ColorLibrary() {
   const [colors, setColors] = useState([]);
@@ -18,7 +19,7 @@ function ColorLibrary() {
         const token = localStorage.getItem("token");
 
         const response = await fetch(
-          "http://localhost:5000/api/colors",
+          `${API_URL}/api/colors`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -52,7 +53,7 @@ function ColorLibrary() {
       const token = localStorage.getItem("token");
 
       const response = await fetch(
-        "http://localhost:5000/api/projects",
+        `${API_URL}/api/projects`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -311,7 +312,7 @@ function ColorLibrary() {
                     }}
                   >
                     <img
-                      src={`http://localhost:5000${project.image}`}
+                      src={`${API_URL}${project.image}`}
                       alt={project.title}
                       style={{
                         width: "100%",

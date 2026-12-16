@@ -1,6 +1,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import API_URL from "./api";
 import "./WallSelection.css";
 
 function ToolIcon({ type }) {
@@ -185,7 +186,7 @@ function WallSelection() {
     });
   };
 
-  // Fetch user's projects
+  // Fetch user's projects from live backend
   useEffect(() => {
     const fetchProjects = async () => {
       if (!token) {
@@ -194,7 +195,7 @@ function WallSelection() {
       }
 
       try {
-        const response = await fetch("http://localhost:5000/api/projects", {
+        const response = await fetch(`${API_URL}/api/projects`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },
@@ -253,7 +254,7 @@ function WallSelection() {
 
     const image = new Image();
 
-    // IMPORTANT: CORS must be set BEFORE image.src
+    // CORS must be set BEFORE image.src
     image.crossOrigin = "anonymous";
 
     image.onload = () => {
@@ -285,7 +286,7 @@ function WallSelection() {
 
     const imageUrl = selectedProject.image.startsWith("http")
       ? selectedProject.image
-      : `http://localhost:5000${selectedProject.image}`;
+      : `${API_URL}${selectedProject.image}`;
 
     image.src = imageUrl;
 
@@ -437,7 +438,7 @@ function WallSelection() {
     setShowOriginal((current) => !current);
   };
 
-  // Save painted design
+  // Save painted design to live backend
   const saveDesign = async () => {
     if (!selectedProject || !canvasRef.current || !imageLoaded) {
       setMessage("Please wait for your room image to load.");
@@ -458,11 +459,10 @@ function WallSelection() {
       setSaving(true);
       setMessage("");
 
-      // Export canvas as PNG
       const imageData = canvasRef.current.toDataURL("image/png");
 
       const response = await fetch(
-        `http://localhost:5000/api/projects/${selectedProject._id}/save-design`,
+        `${API_URL}/api/projects/${selectedProject._id}/save-design`,
         {
           method: "POST",
           headers: {
